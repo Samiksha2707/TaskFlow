@@ -1,16 +1,16 @@
-TaskFlow – Full Stack Task Management Application
+# TaskFlow – Full Stack Task Management Application
 
 TaskFlow is a full-stack task management application that allows users to create, view, update, complete and delete tasks.
 
-Technologies Used
+## Technologies Used
 
-Frontend: React, Vite, CSS, Axios
+**Frontend:** React, Vite, CSS, Axios
 
-Backend: Node.js, Express.js
+**Backend:** Node.js, Express.js
 
-Database: MongoDB, Mongoose
+**Database:** MongoDB, Mongoose
 
- Features
+## Features
 
 - Create new tasks
 - Edit existing tasks
@@ -21,21 +21,21 @@ Database: MongoDB, Mongoose
 - Store task data permanently in MongoDB
 - REST API integration
 
-Project Structure
+## Project Structure
 
 - `frontend/` – React application
 - `backend/` – Express server and MongoDB integration
 
- Installation and Setup
+## Installation and Setup
 
- 1. Clone the repository
+### 1. Clone the repository
 
-bash
+```bash
 git clone https://github.com/Samiksha2707/TaskFlow.git
 cd TaskFlow
+```
 
-
-2. Backend setup
+### 2. Backend setup
 
 ```bash
 cd backend
@@ -75,7 +75,8 @@ Open the localhost URL displayed by Vite.
 | POST | `/api/tasks` | Create task |
 | PUT | `/api/tasks/:id` | Update task |
 | DELETE | `/api/tasks/:id` | Delete task |
- Author
+
+## Author
 
 Sameeksha Khalse
 
