@@ -1,4 +1,4 @@
-
+import Auth from "./Auth";
 import { useEffect , useState } from "react";
 import {
   LayoutDashboard,
@@ -24,6 +24,24 @@ function App() {
 const [search, setSearch] = useState("");
 const [showModal, setShowModal] = useState(false);
 const [editingTaskId, setEditingTaskId] = useState(null);
+const [user, setUser] = useState(() => {
+  const savedUser = localStorage.getItem("user");
+  return savedUser ? JSON.parse(savedUser) : null;
+});
+// Profile settings
+const [showProfile, setShowProfile] = useState(false);
+
+const [profileForm, setProfileForm] = useState({
+  name: user?.name || "",
+  email: user?.email || "",
+});
+
+const [passwordForm, setPasswordForm] = useState({
+  currentPassword: "",
+  newPassword: "",
+});
+
+const [profileMessage, setProfileMessage] = useState("");
 const [newTask, setNewTask] = useState({
   title: "",
   description: "",
@@ -31,18 +49,32 @@ const [newTask, setNewTask] = useState({
   priority: "Medium",
   dueDate: "",
 });
+
 useEffect(() => {
   const fetchTasks = async () => {
+    if (!user) {
+      setTasks([]);
+      return;
+    }
+
     try {
       const response = await API.get("/tasks");
       setTasks(response.data);
     } catch (error) {
       console.error("Error fetching tasks:", error);
+
+      if (error.response?.status === 401) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        setUser(null);
+        setTasks([]);
+      }
     }
   };
 
   fetchTasks();
-}, []);
+}, [user]);
+
 
   const completedTasks = tasks.filter((task) => task.completed).length;
   const pendingTasks = tasks.length - completedTasks;
@@ -169,59 +201,107 @@ async function addTask(event) {
     alert("Unable to save task. Please check your backend server.");
   }
 }
+async function updateProfile(event) {
+  event.preventDefault();
 
+  try {
+    const response = await API.put("/auth/profile", profileForm);
 
-  return (
+    setUser(response.data.user);
+    localStorage.setItem("user", JSON.stringify(response.data.user));
+
+    setProfileMessage("Profile updated successfully!");
+  } catch (error) {
+    setProfileMessage(
+      error.response?.data?.message || "Profile update failed."
+    );
+  }
+}
+async function changePassword(event) {
+  event.preventDefault();
+
+  try {
+    const response = await API.put(
+      "/auth/change-password",
+      passwordForm
+    );
+
+    setProfileMessage(response.data.message);
+
+    setPasswordForm({
+      currentPassword: "",
+      newPassword: "",
+    });
+  } catch (error) {
+    setProfileMessage(
+      error.response?.data?.message || "Password change failed."
+    );
+  }
+}
+function handleLogout() {
+  localStorage.removeItem("token");
+  localStorage.removeItem("user");
+  setUser(null);
+  setTasks([]);
+}
+if (!user) {
+  return <Auth onLogin={setUser} />;
+}
+return (
     <div className="app-container">
-      {/* Sidebar */}
-      <aside className="sidebar">
-        <div className="logo">
-          <div className="logo-icon">
-            <CheckSquare size={24} />
-          </div>
-          <h2>TaskFlow</h2>
-        </div>
+     
+{/* Sidebar */}
+<aside className="sidebar">
+  <div className="logo">
+    <div className="logo-icon">
+      <CheckSquare size={24} />
+    </div>
+    <h2>TaskFlow</h2>
+  </div>
 
-        <p className="menu-label">MENU</p>
+  <p className="menu-label">MENU</p>
 
-        <nav className="sidebar-menu">
-          <a className="menu-item active" href="#dashboard">
-            <LayoutDashboard size={19} />
-            <span>Dashboard</span>
-          </a>
+  <nav className="sidebar-menu">
+    <a className="menu-item active" href="#dashboard">
+      <LayoutDashboard size={19} />
+      <span>Dashboard</span>
+    </a>
 
-          <a className="menu-item" href="#tasks">
-            <ListTodo size={19} />
-            <span>My Tasks</span>
-          </a>
+    <a className="menu-item" href="#tasks">
+      <ListTodo size={19} />
+      <span>My Tasks</span>
+    </a>
 
-          <a className="menu-item" href="#completed">
-            <CheckSquare size={19} />
-            <span>Completed</span>
-          </a>
+    <a className="menu-item" href="#completed">
+      <CheckSquare size={19} />
+      <span>Completed</span>
+    </a>
 
-          <a className="menu-item" href="#upcoming">
-            <CalendarDays size={19} />
-            <span>Upcoming</span>
-          </a>
-        </nav>
+    <a className="menu-item" href="#upcoming">
+      <CalendarDays size={19} />
+      <span>Upcoming</span>
+    </a>
+  </nav>
 
-        <div className="sidebar-bottom">
-          <div className="sidebar-tip">
-            <Target size={25} />
-            <h3>Stay focused!</h3>
-            <p>Small progress every day leads to big results.</p>
-          </div>
+  <div className="sidebar-bottom">
+    <div className="sidebar-tip">
+      <Target size={25} />
+      <h3>Stay focused!</h3>
+      <p>Small progress every day leads to big results.</p>
+    </div>
 
-          <div className="profile">
-            <div className="profile-avatar">S</div>
-            <div>
-              <h4>My Workspace</h4>
-              <p>Personal Account</p>
-            </div>
-          </div>
-        </div>
-      </aside>
+    <div className="profile">
+      <div className="profile-avatar">
+        {user.name?.charAt(0).toUpperCase() || "U"}
+      </div>
+      <div>
+        <h4>{user.name}</h4>
+        <p>{user.email}</p>
+      </div>
+    </div>
+  </div>
+</aside>
+
 
       {/* Main Content */}
       <main className="main-content" id="dashboard">
@@ -230,12 +310,32 @@ async function addTask(event) {
             <p className="breadcrumb">Workspace / Dashboard</p>
           </div>
 
-          <div className="topbar-right">
-            <button className="icon-button" aria-label="Notifications">
-              <Bell size={20} />
-            </button>
-            <div className="top-avatar">S</div>
-          </div>
+         <div className="topbar-right">
+          <button
+  className="icon-button"
+  onClick={() => {
+    setProfileForm({
+      name: user.name || "",
+      email: user.email || "",
+    });
+    setProfileMessage("");
+    setShowProfile(true);
+  }}
+>
+  Profile Settings
+</button>
+  <button
+    className="icon-button"
+    onClick={handleLogout}
+    title="Logout"
+  >
+    Logout
+  </button>
+
+  <div className="top-avatar">
+    {user.name?.charAt(0).toUpperCase() || "U"}
+  </div>
+</div>
         </header>
 
         <section className="welcome-section">
@@ -497,6 +597,196 @@ async function addTask(event) {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+   
+      {showModal && (
+        <div className="modal-overlay">
+          <div className="task-modal">
+            <div className="modal-header">
+              <div>
+                <h2>
+                  {editingTaskId !== null ? "Edit Task" : "Create New Task"}
+                </h2>
+                <p>Add a new task to your workspace.</p>
+              </div>
+
+              <button
+                className="close-button"
+                onClick={() => setShowModal(false)}
+              >
+                <X size={21} />
+              </button>
+            </div>
+
+            <form onSubmit={addTask}>
+              <label>Task Title *</label>
+              <input
+                type="text"
+                name="title"
+                value={newTask.title}
+                onChange={handleInputChange}
+                required
+              />
+
+              <label>Description</label>
+              <textarea
+                name="description"
+                value={newTask.description}
+                onChange={handleInputChange}
+                rows="3"
+              />
+
+              <div className="form-row">
+                <div>
+                  <label>Category</label>
+                  <select
+                    name="category"
+                    value={newTask.category}
+                    onChange={handleInputChange}
+                  >
+                    <option>Development</option>
+                    <option>College</option>
+                    <option>Learning</option>
+                    <option>Personal</option>
+                    <option>Work</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label>Priority</label>
+                  <select
+                    name="priority"
+                    value={newTask.priority}
+                    onChange={handleInputChange}
+                  >
+                    <option>Low</option>
+                    <option>Medium</option>
+                    <option>High</option>
+                  </select>
+                </div>
+              </div>
+
+              <label>Due Date</label>
+              <input
+                type="date"
+                name="dueDate"
+                value={newTask.dueDate}
+                onChange={handleInputChange}
+              />
+
+              <div className="modal-buttons">
+                <button
+                  type="button"
+                  className="cancel-button"
+                  onClick={() => setShowModal(false)}
+                >
+                  Cancel
+                </button>
+
+                <button type="submit" className="primary-button">
+                  <Plus size={17} />
+                  {editingTaskId !== null ? "Save Changes" : "Create Task"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Profile Settings Modal */}
+      {showProfile && (
+        <div className="modal-overlay">
+          <div className="task-modal profile-modal">
+            <div className="modal-header">
+              <div>
+                <h2>Profile Settings</h2>
+                <p>Manage your account details and password.</p>
+              </div>
+
+              <button
+                className="close-button"
+                onClick={() => setShowProfile(false)}
+              >
+                <X size={21} />
+              </button>
+            </div>
+
+            {profileMessage && (
+              <p className="profile-message">{profileMessage}</p>
+            )}
+
+            <form onSubmit={updateProfile}>
+              <h3>Personal Information</h3>
+
+              <label>Full Name</label>
+              <input
+                type="text"
+                value={profileForm.name}
+                onChange={(e) =>
+                  setProfileForm({
+                    ...profileForm,
+                    name: e.target.value,
+                  })
+                }
+                required
+              />
+
+              <label>Email Address</label>
+              <input
+                type="email"
+                value={profileForm.email}
+                onChange={(e) =>
+                  setProfileForm({
+                    ...profileForm,
+                    email: e.target.value,
+                  })
+                }
+                required
+              />
+
+              <button type="submit" className="primary-button">
+                Save Profile
+              </button>
+            </form>
+
+            <div className="profile-password-section">
+              <h3>Change Password</h3>
+
+              <form onSubmit={changePassword}>
+                <label>Current Password</label>
+                <input
+                  type="password"
+                  value={passwordForm.currentPassword}
+                  onChange={(e) =>
+                    setPasswordForm({
+                      ...passwordForm,
+                      currentPassword: e.target.value,
+                    })
+                  }
+                  required
+                />
+
+                <label>New Password</label>
+                <input
+                  type="password"
+                  minLength={8}
+                  value={passwordForm.newPassword}
+                  onChange={(e) =>
+                    setPasswordForm({
+                      ...passwordForm,
+                      newPassword: e.target.value,
+                    })
+                  }
+                  required
+                />
+
+                <button type="submit" className="primary-button">
+                  Update Password
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       )}

@@ -744,3 +744,456 @@ button {
 .edit-button:hover {
   background: #e4e1ff;
 }
+
+/* =================================
+   TASKFLOW - MODERN UI ENHANCEMENTS
+================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  transition: all 0.25s ease;
+}
+
+/* Sidebar */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  box-shadow: 4px 0 20px rgba(30, 30, 70, 0.025);
+}
+
+.logo-icon {
+  box-shadow: 0 6px 15px rgba(102, 88, 232, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.logo:hover .logo-icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.menu-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-item:hover {
+  transform: translateX(5px);
+}
+
+.profile-avatar,
+.top-avatar {
+  transition: transform 0.25s ease;
+}
+
+.profile-avatar:hover,
+.top-avatar:hover {
+  transform: scale(1.1);
+}
+
+/* Welcome banner */
+.welcome-section {
+  box-shadow: 0 12px 30px rgba(102, 88, 232, 0.15);
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.55s ease both;
+}
+
+.welcome-section::after {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border: 35px solid rgba(255,255,255,0.08);
+  border-radius: 50%;
+  right: -65px;
+  top: -100px;
+  pointer-events: none;
+}
+
+/* Buttons */
+.primary-button {
+  box-shadow: 0 5px 14px rgba(102, 88, 232, 0.16);
+}
+
+.primary-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 20px rgba(102, 88, 232, 0.23);
+}
+
+.primary-button:active,
+.edit-button:active,
+.delete-button:active {
+  transform: scale(0.96);
+}
+
+.icon-button:hover,
+.close-button:hover {
+  transform: rotate(5deg) scale(1.06);
+}
+
+/* Statistics cards */
+.stat-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 3px 12px rgba(30, 30, 70, 0.025);
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(40, 35, 100, 0.08);
+}
+
+.stat-icon {
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover .stat-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+/* Task section */
+.tasks-section {
+  box-shadow: 0 5px 20px rgba(30, 30, 70, 0.025);
+}
+
+.task-card {
+  animation: fadeUp 0.35s ease both;
+  background: #fff;
+}
+
+.task-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(50, 40, 120, 0.08);
+}
+
+.task-check {
+  transition: all 0.2s ease;
+}
+
+.task-check:hover {
+  border-color: #6658e8;
+  transform: scale(1.12);
+}
+
+.task-details h3 {
+  transition: color 0.2s ease;
+}
+
+.task-card:hover .task-details h3 {
+  color: #6658e8;
+}
+
+/* Priority badges */
+.priority-badge {
+  transition: transform 0.2s ease;
+}
+
+.priority-badge:hover {
+  transform: scale(1.07);
+}
+
+/* Search */
+.search-box {
+  transition: all 0.25s ease;
+  background: #fff;
+}
+
+.search-box:focus-within {
+  border-color: #6658e8;
+  box-shadow: 0 0 0 3px rgba(102, 88, 232, 0.10);
+}
+
+/* Filter buttons */
+.filter-button:hover {
+  transform: translateY(-2px);
+}
+
+.filter-button.selected {
+  box-shadow: 0 4px 12px rgba(102, 88, 232, 0.18);
+}
+
+/* Edit and delete */
+.edit-button,
+.delete-button {
+  transition: all 0.2s ease;
+}
+
+.edit-button:hover {
+  transform: translateY(-2px);
+}
+
+.delete-button:hover {
+  background: #fff0ef;
+  border-radius: 7px;
+  transform: scale(1.1);
+}
+
+/* Modal */
+.modal-overlay {
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.2s ease;
+}
+
+.task-modal {
+  animation: modalEnter 0.3s ease both;
+}
+
+.task-modal input,
+.task-modal textarea,
+.task-modal select {
+  transition: all 0.2s ease;
+}
+
+.task-modal input:focus,
+.task-modal textarea:focus,
+.task-modal select:focus {
+  box-shadow: 0 0 0 3px rgba(102, 88, 232, 0.10);
+}
+
+/* Logout */
+.topbar-right .icon-button {
+  width: auto;
+  height: auto;
+  padding: 10px 16px;
+  border-radius: 9px;
+  background: #f0efff;
+  color: #6658e8;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.topbar-right .icon-button:hover {
+  background: #6658e8;
+  color: white;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =================================
+   LOGIN AND REGISTER PAGE
+================================= */
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at top left, #e9e5ff, transparent 40%),
+    radial-gradient(circle at bottom right, #dfeaff, transparent 40%),
+    #f7f8fc;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 42px 36px;
+  background: rgba(255,255,255,0.96);
+  border: 1px solid #eeeefa;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(48, 42, 110, 0.10);
+  animation: modalEnter 0.45s ease both;
+}
+
+.auth-card h1 {
+  margin: 0 0 10px;
+  color: #6658e8;
+  font-size: 30px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.auth-card > p {
+  color: #9295a5;
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.auth-card input {
+  display: block;
+  width: 100%;
+  margin: 17px 0;
+  padding: 14px 15px;
+  border: 1px solid #e5e6ed;
+  border-radius: 10px;
+  outline: none;
+  background: #fafaff;
+  color: #292d48;
+  font-size: 13px;
+  transition: all 0.25s ease;
+}
+
+.auth-card input:focus {
+  border-color: #6658e8;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(102, 88, 232, 0.10);
+}
+
+.auth-card > button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #6658e8, #8876f2);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 7px 18px rgba(102, 88, 232, 0.22);
+}
+
+.auth-card > button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(102, 88, 232, 0.28);
+}
+
+.auth-card button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.auth-card button[type="button"] {
+  border: none;
+  background: transparent;
+  color: #6658e8;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-card button[type="button"]:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .auth-card {
+    padding: 32px 23px;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .topbar-right {
+    gap: 10px;
+  }
+
+  .welcome-section {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* PROFILE SETTINGS MODAL */
+
+.profile-modal {
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.profile-modal h3 {
+  color: #29264a;
+  font-size: 17px;
+  margin: 18px 0 14px;
+}
+
+.profile-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-modal label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #55516e;
+}
+
+.profile-modal input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e2e0ed;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.profile-modal input:focus {
+  border-color: #8171e8;
+  box-shadow: 0 0 0 3px rgba(129, 113, 232, 0.12);
+}
+
+.profile-modal form .primary-button {
+  margin-top: 10px;
+  justify-content: center;
+}
+
+.profile-password-section {
+  border-top: 1px solid #eceaf3;
+  margin-top: 25px;
+  padding-top: 10px;
+}
+
+.profile-message {
+  background: #f0edff;
+  color: #6251c7;
+  padding: 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.profile-modal .modal-header {
+  margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+  .profile-modal {
+    width: 95%;
+    padding: 18px;
+  }
+}
