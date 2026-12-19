@@ -1,41 +1,94 @@
-# TaskFlow – Full Stack Task Management Application
+# TaskFlow – Personal To-Do Application
 
-TaskFlow is a full-stack task management application that allows users to create, view, update, complete and delete tasks.
+A full-stack Personal To-Do Application that helps users organize, manage, and track their daily tasks. TaskFlow provides secure authentication, personal task management, and profile settings through a clean and interactive dashboard.
 
-## Technologies Used
+## 🚀 Features
 
-**Frontend:** React, Vite, CSS, Axios
+### Authentication
+- User Registration and Login
+- JWT-based authentication
+- Secure password hashing using bcrypt
+- Logout functionality
+- Multi-user support with private task data
 
-**Backend:** Node.js, Express.js
-
-**Database:** MongoDB, Mongoose
-
-## Features
-
+### Task Management
 - Create new tasks
 - Edit existing tasks
 - Delete tasks
-- Mark tasks as completed
+- Mark tasks as completed or reopen them
+- Set task descriptions and categories
+- Assign priority levels (Low, Medium, High)
+- Set task due dates
 - Search tasks by title
 - Filter tasks by status and priority
-- Store task data permanently in MongoDB
-- REST API integration
 
-## Project Structure
+### Dashboard
+- View total tasks
+- Track pending tasks
+- Track completed tasks
+- Interactive task management interface
 
-- `frontend/` – React application
-- `backend/` – Express server and MongoDB integration
+### Profile Management
+- View account information
+- Update name and email address
+- Change account password
 
-## Installation and Setup
+## 🛠️ Tech Stack
 
-### 1. Clone the repository
+**Frontend**
+- React.js
+- Vite
+- JavaScript
+- HTML5
+- CSS3
+- Axios
+- Lucide React
+
+**Backend**
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JSON Web Tokens (JWT)
+- bcrypt
+
+## 📁 Project Structure
+
+```text
+TaskFlow/
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── .env.example
+│   └── server.js
+│
+├── frontend/
+│   ├── src/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   ├── Auth.jsx
+│   │   └── App.css
+│   ├── package.json
+│   └── index.html
+│
+├── .gitignore
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Samiksha2707/TaskFlow.git
 cd TaskFlow
 ```
 
-### 2. Backend setup
+### 2. Backend Setup
 
 ```bash
 cd backend
@@ -47,7 +100,10 @@ Create a `.env` file inside the backend folder:
 ```env
 PORT=5000
 MONGO_URI=mongodb://127.0.0.1:27017/taskflow
+JWT_SECRET=your_long_random_secret
 ```
+
+Make sure MongoDB is installed and running.
 
 Start the backend:
 
@@ -55,9 +111,13 @@ Start the backend:
 node server.js
 ```
 
-### 3. Frontend setup
+The backend server will run on:
 
-Open another terminal:
+`http://localhost:5000`
+
+### 3. Frontend Setup
+
+Open a new terminal:
 
 ```bash
 cd frontend
@@ -65,19 +125,37 @@ npm install
 npm run dev
 ```
 
-Open the localhost URL displayed by Vite.
+Open the local URL displayed by Vite in your browser.
 
-## API Endpoints
+## 🔐 Security and Data Privacy
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/tasks` | Fetch tasks |
-| POST | `/api/tasks` | Create task |
-| PUT | `/api/tasks/:id` | Update task |
-| DELETE | `/api/tasks/:id` | Delete task |
+- User passwords are hashed before being stored.
+- JWT authentication protects private routes.
+- Each task is associated with its respective user.
+- Backend APIs enforce ownership checks when retrieving, updating, and deleting tasks.
+- Users can access only their own tasks.
+- Environment variables are excluded from version control.
 
-## Author
+## 💡 Application Workflow
 
-Sameeksha Khalse
+1. Register a new account or log in.
+2. Access your personal dashboard.
+3. Create and organize tasks.
+4. Update task details and priorities.
+5. Mark tasks as completed when finished.
+6. Manage your account through Profile Settings.
+
+## 👩‍💻 Developer
+
+**Sameeksha Khalse**
+
+MCA Student | Full Stack Developer
 
 GitHub: https://github.com/Samiksha2707
+
+LinkedIn: https://www.linkedin.com/in/sameeksha-khalse-32401227b
+
+## 📌 Project Information
+
+Developed as part of the **GETFLY Technologies Full Stack Development Internship Assignment**.
+
